@@ -1,64 +1,78 @@
-- can pull main branch for just frontend
+# Automated Attendance System
 
-- All html files are in views folder with extension .ejs for nodejs
-- put all corresponding css and frontend js in public folder
-- for backend, implement in server.js file in root folder
-- make sure to have mysql server running before turning on server
+A web-based student attendance portal developed using Node.js, Express and MySQL as part of a college course project.
 
-# Instructions to implement
+The application provides a student dashboard for accessing enrolled courses, viewing profile information and exporting sample attendance reports.
 
-- download a mysql server app (I use Xampp)
-- download nodejs
-- in cmd on folder path type "npm init -y", then type "npm i bcrypt ejs express express-flash express-session method-override mysql passport passport-local" to install all dependencies
-- To run server type npm run start
-- password for both accounts is "123"
-  
-- db name "cs102"
-- table name "user"
+## Features
 
-- data in the db currently:-
-<table>
-<thead>
-<tr>
-<th>id</th>
-<th>name</th>
-<th>email</th>
-<th>hashedpassword</th>
-<th>type</th>
-<th>subjects</th>
-<th>batch</th>
-<th>branch</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>student1</td>
-<td><a href="mailto:student1@mail.com">studentl@mail.com</a></td>
-<td>$2b$05$fz0jr3ZC8/qgNj1RogjkEO7ecvjPZBCkiqpQ.YtmsB4kPHnUZizYu</td>
-<td>student</td>
-<td>MA102 CS102 EE101</td>
-<td>2023</td>
-<td>CSE</td>
-</tr>
-<tr>
-<td>2</td>
-<td>student2</td>
-<td><a href="mailto:student2@mail.com">student2@mail.com</a></td>
-<td>$2b$05$fz0jr3ZC8/qgNj1RogjkEO7ecvjPZBCkiqpQ.YtmsB4kPHnUZizYu</td>
-<td>student</td>
-<td>MA102 NO101 CS102</td>
-<td>2024</td>
-<td>EE</td>
-</tr>
-</tbody></table>
+- Session-based user authentication using Passport.js.
+- Password verification using bcrypt.
+- Personalized student dashboard based on enrolled courses.
+- Student profiles displaying academic and personal information retrieved from MySQL.
+- Server-side rendering using EJS templates.
+- CSV export for attendance reports using sample records.
+- Prototype interfaces for teacher dashboards and profiles.
 
+## Tech Stack
 
+- **Frontend:** HTML, CSS, JavaScript, EJS
+- **Backend:** Node.js, Express.js
+- **Database:** MySQL
+- **Authentication:** Passport.js, bcrypt, Express Session
 
+## Project Structure
 
+```text
+Automated_Attendance/
+├── public/
+│   ├── icons/
+│   ├── profilepics/
+│   ├── CSS files
+│   └── JavaScript files
+├── views/
+│   ├── login.ejs
+│   ├── home_page.ejs
+│   ├── home_teacher.ejs
+│   ├── profile.ejs
+│   ├── profile_teacher.ejs
+│   └── post.ejs
+├── server.js
+├── package.json
+└── package-lock.json
+```
 
+## Running Locally
 
+Clone the repository and install the dependencies:
 
+```bash
+git clone https://github.com/parthgupta4653/Automated_Attendance.git
+cd Automated_Attendance
+npm install
+```
 
+Set up a local MySQL database named `cs102` with a `users` table containing the following fields:
 
+- id
+- name
+- email
+- hashedpassword
+- type
+- subjects
+- batch
+- branch
 
+Configure the database connection in `server.js` and populate the table with sample user records containing bcrypt-hashed passwords.
 
+Start the application:
+
+```bash
+npm start
+```
+
+The application runs at `http://localhost:3000`.
+
+## Project Status
+
+This project is an academic prototype. Student authentication, course-based dashboards and profile retrieval are implemented. Teacher-side interfaces and attendance report generation are preliminary implementations rather than a complete attendance management system.
